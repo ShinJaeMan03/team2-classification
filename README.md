@@ -6,9 +6,9 @@
 
 - [최종 프로그램](2026.12.01.%EC%8B%A0%EC%9E%AC%EB%A7%8C/14%EC%A3%BC%EC%B0%A8%20%EB%A9%80%ED%8B%B0%ED%83%AD%20%EC%9C%84%ED%97%98%EB%8F%84%20%ED%8C%90%EC%A0%95%EA%B8%B0_%EC%A0%84%EA%B8%B0%20%EC%9A%94%EA%B8%88%20%EB%B6%84%EC%84%9D%EA%B8%B0.html)
 
-- [교수님 면담 보고서](2026.12.01.%EC%8B%A0%EC%9E%AC%EB%A7%8C/14%EC%A3%BC%EC%B0%A8%20%EA%B5%90%EC%88%98%EB%8B%98%20%EB%A9%B4%EB%8B%B4%20%EB%B3%B4%EA%B3%A0%EC%84%9C.html)
+- [교수님 면담 보고서 보기](https://github.com/ShinJaeMan03/team2-classification/blob/main/2026.12.01.%EC%8B%A0%EC%9E%AC%EB%A7%8C/14%EC%A3%BC%EC%B0%A8%20%EA%B5%90%EC%88%98%EB%8B%98%20%EB%A9%B4%EB%8B%B4%20%EB%B3%B4%EA%B3%A0%EC%84%9C.html) · [HTML 다운로드](https://github.com/ShinJaeMan03/team2-classification/raw/refs/heads/main/2026.12.01.%EC%8B%A0%EC%9E%AC%EB%A7%8C/14%EC%A3%BC%EC%B0%A8%20%EA%B5%90%EC%88%98%EB%8B%98%20%EB%A9%B4%EB%8B%B4%20%EB%B3%B4%EA%B3%A0%EC%84%9C.html)
 
-- [원본 대비 개선 보고서](2026.12.01.%EC%8B%A0%EC%9E%AC%EB%A7%8C/14%EC%A3%BC%EC%B0%A8%20%EC%9B%90%EB%B3%B8%20%EB%8C%80%EB%B9%84%20%EA%B0%9C%EC%84%A0%20%EB%B3%B4%EA%B3%A0%EC%84%9C.html)
+- [원본 대비 개선 보고서 보기](https://github.com/ShinJaeMan03/team2-classification/blob/main/2026.12.01.%EC%8B%A0%EC%9E%AC%EB%A7%8C/14%EC%A3%BC%EC%B0%A8%20%EC%9B%90%EB%B3%B8%20%EB%8C%80%EB%B9%84%20%EA%B0%9C%EC%84%A0%20%EB%B3%B4%EA%B3%A0%EC%84%9C.html) · [HTML 다운로드](https://github.com/ShinJaeMan03/team2-classification/raw/refs/heads/main/2026.12.01.%EC%8B%A0%EC%9E%AC%EB%A7%8C/14%EC%A3%BC%EC%B0%A8%20%EC%9B%90%EB%B3%B8%20%EB%8C%80%EB%B9%84%20%EA%B0%9C%EC%84%A0%20%EB%B3%B4%EA%B3%A0%EC%84%9C.html)
 
 - [프로젝트 검증 기록](2026.12.01.%EC%8B%A0%EC%9E%AC%EB%A7%8C/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8_%EA%B2%80%EC%A6%9D%EA%B8%B0%EB%A1%9D.md)
 
