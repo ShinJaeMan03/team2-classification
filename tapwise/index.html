@@ -214,6 +214,22 @@ label.f{display:block;font-size:14px;font-weight:700;margin:12px 0 0}
 }
 .mock{font-size:12px;color:var(--soft);text-align:center;margin:18px 0 0}
 :focus-visible{outline:3px solid #8fd0ff;outline-offset:2px}
+/* 컴퓨터 화면(1024px 이상): 폭을 넓히고 결과 화면을 2단으로 */
+@media(min-width:1024px){
+  .barIn,.steps,.stepName,main{max-width:1120px}
+  .hero{box-shadow:0 0 0 100vmax var(--navy);clip-path:inset(0 -100vmax)}
+  .footIn{max-width:1088px}
+  .view.narrow{max-width:760px;margin:0 auto}
+  .homeChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:12px}
+  .homeChoices .choice{margin:0;height:100%;flex-direction:column;align-items:flex-start;padding:22px}
+  .homeChoices .choice .go{display:none}
+  .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .itemGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  .itemGrid .card{margin:0}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+  .cols>div>.card:last-child,.cols>div>details:last-child{margin-bottom:0}
+  .cols+*{margin-top:16px}
+}
 @media(prefers-reduced-motion:no-preference){.view.enter{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateX(12px)}}}
 </style>
 
@@ -780,10 +796,12 @@ function header(){
 /* ───── 화면들 ───── */
 function vHome(){
   return `<section class="hero"><h2>자취방 멀티탭, 이대로 꽂아도 괜찮을까?</h2><p>무엇을 확인할지 하나를 고르세요. 질문에 하나씩 답하면 결과가 나옵니다.</p></section>
+  <div class="homeChoices">
   <button class="choice" data-go="safety"><span class="ico">점검</span><span><b>안전점검</b><small>멀티탭 라벨 숫자와 꽂은 기기로 확인 · 5단계</small></span><span class="go">›</span></button>
   <button class="choice" data-go="bill"><span class="ico">요금</span><span><b>전기요금</b><small>쓰는 기기와 사용 시간으로 이번 달 요금 계산 · 3단계</small></span><span class="go">›</span></button>
-  ${S.items.length ? `<div class="setting"><span>담아 둔 기기 <b>${S.items.length}개</b>가 두 기능에 함께 쓰입니다.</span><button data-clear="1">비우기</button></div>` : ""}
   <button class="choice slim" data-go="ref"><span class="ico">자료</span><span><b>사용 가이드 · 자료</b><small>처음 쓰는 방법, 판정 기준, 요금표, 근거 자료와 출처</small></span><span class="go">›</span></button>
+  </div>
+  ${S.items.length ? `<div class="setting"><span>담아 둔 기기 <b>${S.items.length}개</b>가 두 기능에 함께 쓰입니다.</span><button data-clear="1">비우기</button></div>` : ""}
   <p class="sub">예시로 먼저 둘러보기</p>
   <div class="chips">${SCENARIOS.map((s,i) => `<button class="chip" data-scen="${i}">${esc(s.name)}</button>`).join("")}</div>
   <p class="empty" style="margin-top:10px">예시는 팀이 만든 시연용 상황이며 사용 시간은 예시값입니다.</p>`;
@@ -821,7 +839,7 @@ function vInfo(){
   ${bill && S.setOpen ? `<div class="card"><label class="f" style="margin-top:0">요금 적용 월</label><div class="chips" style="margin-top:6px">${Array.from({length:12},(_,k) => `<button class="chip" data-month="${k+1}" aria-pressed="${nowMonth() === k+1}">${k+1}월</button>`).join("")}</div>
     <label class="f">주택용 계약</label><div class="seg">${[["","모름 (저압 가정)"],["low","저압"],["high","고압"]].map(([v,t]) => `<button data-contract="${v}" aria-pressed="${S.contract === v}">${t}</button>`).join("")}</div>
     <label class="f">목록 외 가구 사용량 (kWh)<input class="input" id="base" type="number" inputmode="decimal" min="0" step="any" placeholder="모르면 비워 두세요" value="${esc(S.base)}"></label></div>` : ""}
-  ${S.items.map(i => `<div class="card item"><div class="row"><h3>${esc(i.name)}</h3><button class="x" data-rm="${i.uid}" aria-label="${esc(i.name)} 빼기">빼기</button></div>
+  <div class="itemGrid">${S.items.map(i => `<div class="card item"><div class="row"><h3>${esc(i.name)}</h3><button class="x" data-rm="${i.uid}" aria-label="${esc(i.name)} 빼기">빼기</button></div>
     ${bill ? `<p class="meta" data-kwh="${i.uid}">${kwhText(i)}</p>` : ""}
     <label class="f" style="margin-top:4px">소비전력 (W)<input class="input" data-w="${i.uid}" type="number" inputmode="numeric" min="1" max="10000" value="${i.watts}"></label>
     <p class="src" data-src="${i.uid}">${srcText(i)}</p>
@@ -831,7 +849,7 @@ function vInfo(){
       <button data-hs="${i.uid}:10" aria-label="10분 늘리기">＋</button></div>
     <div class="ticks" aria-hidden="true">${[0,6,12,18,24].map(h => `<span style="left:calc(15px + (100% - 30px) * ${h/24})">${h ? h+"시간" : "0"}</span>`).join("")}</div>
     ${bill ? `<div class="row line2"><span>한 달 사용 일수</span><div class="stepper"><button data-ds="${i.uid}:-1" aria-label="하루 줄이기">−</button><output>${daysOf(i)}일</output><button data-ds="${i.uid}:1" aria-label="하루 늘리기">＋</button></div></div>`
-      : `<label class="f">켜는 방식</label><div class="seg"><button data-simul="${i.uid}:1" aria-pressed="${i.simul}">동시에 켬</button><button data-simul="${i.uid}:0" aria-pressed="${!i.simul}">번갈아 씀</button></div>`}</div>`).join("")}`;
+      : `<label class="f">켜는 방식</label><div class="seg"><button data-simul="${i.uid}:1" aria-pressed="${i.simul}">동시에 켬</button><button data-simul="${i.uid}:0" aria-pressed="${!i.simul}">번갈아 씀</button></div>`}</div>`).join("")}</div>`;
 }
 
 function tierBar(b, month){
@@ -866,11 +884,13 @@ function vBill(){
   const rows = S.items.map(i => ({ n:i.name, k:monthlyEnergy(i.watts, i.hours||0, daysOf(i)) })).sort((a,z) => z.k - a.k);
   const top = rows[0]?.k || 1;
   return `<h2>이번 달 예상 요금</h2><p class="lead">${m}월 · ${S.contract === "high" ? "고압" : "저압"}${S.contract ? "" : " 가정"} · 기금 ${S.fund/10}% · 한전 2024.07.01 기본·전력량 단가</p>
+  <div class="cols"><div>
   <div class="card"><div class="big">${won(b.total)}<small>원</small></div>
     <div class="kpis"><div><small>한 달 사용량</small><b>${won(tot)} kWh</b></div><div><small>담은 기기</small><b>${S.items.length}개</b></div></div>
     ${tierBar(b, m)}</div>
   <div class="card"><p class="sub" style="margin-top:0">어떤 기기가 많이 쓰나요?</p>
     <div class="share">${rows.map(r => `<span>${esc(r.n)}</span><b>${won(r.k)} kWh</b><i style="width:${r.k/top*100}%"></i>`).join("")}</div></div>
+  </div><div>
   <div class="card"><p class="sub" style="margin-top:0">전기 사용을 줄이면 얼마를 아낄까요?</p>
     <p class="hint" style="margin-top:-4px">기기마다 바꿔 쓸 시간을 끌어서 고르세요. 고르지 않은 기기는 평소 시간으로 계산합니다.</p>
     ${S.items.map(i => { const h = i.afterHours ?? i.hours ?? 0; return `<div class="after"><div class="row"><span style="font-size:15px"><b>${esc(i.name)}</b> · 평소 ${fmtH(i.hours ?? 0)}</span>${i.afterHours != null ? `<button class="linkbtn" data-ar="${i.uid}">평소대로</button>` : ""}</div>
@@ -879,6 +899,7 @@ function vBill(){
       <input type="range" class="rng" data-ag="${i.uid}" min="0" max="1440" step="10" value="${Math.round(h*60)}" style="--p:${h/24*100}%" aria-label="${esc(i.name)} 바꿔 쓸 때 하루 사용 시간">
       <button data-as="${i.uid}:10" aria-label="10분 늘리기">＋</button></div></div>`; }).join("")}
     <div id="cmpOut">${cmpOut()}</div></div>
+  </div></div>
   <details class="more"><summary>요금 계산 내역 보기</summary><div class="in">${cmpTable()}
     <p class="hint">첨부 한전 2024.07.01 요금표의 기본·전력량 단가로 계산합니다. 기후환경 9원/kWh 및 연료비조정 +5원/kWh를 적용합니다. 검침일 일할계산, 할인, 공동전기료, TV 수신료를 제외합니다. 다른 가구 사용량을 비우면 0 kWh로 가정합니다.</p>
     <p class="hint">가구 합산 사용량은 정수 kWh로 반올림합니다.</p>${statementData().explanation}</div></details>
@@ -915,14 +936,17 @@ function vSafety(){
   const cur = r.level === null ? "확인 필요" : RISK_LEVELS[r.level];
   const pct = d.capacity ? Math.round(d.peak / d.capacity * 100) : null;
   return `<h2>점검 결과</h2><p class="lead">입력한 라벨·기기·이상 징후로 확인한 결과입니다.</p>
+  <div class="cols"><div>
   <div class="card"><small class="empty">현재 단계</small><div class="big" style="font-size:44px">${esc(cur)}</div>
     <div class="scale" role="img" aria-label="화재 위험 점검 단계 ${esc(cur)}">${RISK_LEVELS.map((l,i) => `<span class="${i === r.level ? "cur" : ""}" style="background:${RISK_COLORS[i]}">${l}</span>`).join("")}</div>
     <div class="note"><b>${esc(r.action)}</b></div>
     <div class="kpis"><div><small>동시 소비전력</small><b>${won(d.peak)} W</b></div><div><small>정격 용량</small><b>${d.capacity ? won(d.capacity)+" W" : "확인 필요"}</b></div><div><small>추정 부하율</small><b>${pct === null ? "확인 필요" : pct+"%"}</b></div></div></div>
   <div class="card"><p class="sub" style="margin-top:0">이렇게 판단한 이유</p><ul style="margin:0;padding-left:20px">${r.reasons.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
     ${d.advice.length ? `<p class="sub">이렇게 해 보세요</p><ul style="margin:0;padding-left:20px">${d.advice.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>
+  </div><div>
   ${S.items.length ? `<div class="card plan"><p class="sub" style="margin-top:0">효율적인 연결 방법</p>${planHtml(S.strip, S.items)}</div>` : ""}
   <details class="more why"><summary>안전점검은 왜 이렇게 나왔나요?</summary><div class="in">${explainSafety(S.strip, S.items, d, r)}</div></details>
+  </div></div>
   <button class="ghost" data-go="bill">이 기기들로 전기요금 보기</button>
   <p class="mock">수업용 프로그램이며 공인된 화재 예측 기준이 아닙니다. <button class="linkbtn" data-go="ref">판정 기준과 자료 보기</button></p>`;
 }
@@ -968,7 +992,8 @@ $("next").onclick = () => { const f = S.flow; if (S.step === FLOWS[f].steps.leng
 function render(enter){
   header();
   document.documentElement.style.setProperty("--hdr", document.querySelector(".bar").offsetHeight + "px");
-  $("main").innerHTML = `<div class="view${enter ? " enter" : ""}">${S.flow ? VIEWS[S.flow][S.step]() : vHome()}</div>`;
+  const fn = S.flow ? VIEWS[S.flow][S.step] : vHome, narrow = [vLabel, vIssues, vRef].includes(fn);
+  $("main").innerHTML = `<div class="view${enter ? " enter" : ""}${narrow ? " narrow" : ""}">${fn()}</div>`;
   if ($("basis")) renderBasis();
   if ($("tariffTable")) renderTariffTable();
   footer();
